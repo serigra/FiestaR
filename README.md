@@ -13,10 +13,9 @@ Each card represents one participant and shows:
 
 Both the design and the content of the cards are easy to customize.
 
+<br><br>
 
-## Getting started
-
-### 1. Install FiestaR
+## 1. Install FiestaR
 
 Install the development version from [GitHub](https://github.com/serigra/FiestaR):
 
@@ -27,7 +26,9 @@ pak::pak("serigra/FiestaR")
 library(FiestaR)
 ```
 
-### 2. Prepare the participant data
+<br><br>
+
+## 2. Prepare the participant data
 
 To generate cards, you need a list of participants with their locations and trait values.
 
@@ -37,7 +38,7 @@ To generate cards, you need a list of participants with their locations and trai
 |---|---|
 | Name | The participant's name |
 | Location | Place of residence / origin |
-| Five trait scores | One score per predefined trait |
+| Trait scores | One score per predefined trait |
 
 **How to get trait values:** you can either
 
@@ -77,11 +78,13 @@ The example file contains hypothetical participants, their place of residence, a
 data_example <- load_example_data()
 ```
 
-### 3. Generate the cards
+<br><br>
+
+## 3. Generate the cards
 
 Once the package is installed and your participant data is loaded, you are all set to generate the cards 🎉 .
 
-### Generate match and anti-match for each participant
+### 3.1 Generate match and anti-match for each participant
 
 `get_match_antimatch()` compares participants on the selected trait columns using Euclidean distance. Each participant gets exactly one **match** (the pairing with the smallest total distance) and exactly one **anti-match** (the pairing with the largest total distance). Pairs are mutual, so if A is B's match, B is A's match too.
 
@@ -92,11 +95,9 @@ data_example |>
 
 If the number of participants is odd, one person cannot be paired. A warning is issued, and that person has `NA` in the match or anti-match columns.
 
-### Get the elevation profile for each participant
+### 3.2 Get the elevation profile for each participant (optional!)
 
 
 
-
-
-### Generate the final cards
+### 3.3 Generate the final cards
 
