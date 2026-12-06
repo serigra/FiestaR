@@ -1,4 +1,4 @@
-
+# ------------------------------------------------------------------------------
 
 # Symmetric pairing of rows/columns of a square cost matrix: returns, for each
 # index, the index of its partner (NA if unpaired). Self-pairs are excluded.
@@ -15,10 +15,10 @@ pair_partners <- function(cost) {
   partner <- partner[seq_len(n)]
   partner[partner > n] <- NA_integer_
   partner
-  
+
 }
 
-
+# ------------------------------------------------------------------------------
 
 #' Find best match and anti-match pairs based on trait similarity
 #'
