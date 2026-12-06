@@ -13,7 +13,7 @@ Each card represents one participant and shows:
 
 Both the design and the content of the cards are easy to customize.
 
-<br><br>
+<br>
 
 ## 1. Install FiestaR
 
@@ -26,7 +26,7 @@ pak::pak("serigra/FiestaR")
 library(FiestaR)
 ```
 
-<br><br>
+<br>
 
 ## 2. Prepare the participant data
 
@@ -78,7 +78,7 @@ The example file contains hypothetical participants, their place of residence, a
 data_example <- load_example_data()
 ```
 
-<br><br>
+<br>
 
 ## 3. Generate the cards
 
