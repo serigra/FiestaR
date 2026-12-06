@@ -1,80 +1,101 @@
 
 # FiestaR - Quartet-style Game Cards for Social Events
 
-The idea for these cards was inspired by a friend of a friend, who created them for a 
-party as a fun way to help people get to know each other and spark conversations.
-This repository contains the `R` code used to generate these types of cards, 
-making it easy to customize their design and content, and to create new card sets 
-for different events, parties, and social gatherings.
+`FiestaR` is an R package for generating Quartet-style game cards for parties and events. 
+The idea was inspired by a friend of a friend who made such cards as a fun way to help 
+guests get to know each other and spark conversations.
 
-`FiestaR` is the R package for generating these Quartet-style game cards that represent 
-relationships and characteristics of participants. For each participant, the package 
-allows to identify a matching and anti-matching other participant based on selected traits. 
-In addition, the cards incorporate a visual elevation profile showing the route from 
-each participant’s home location to the event venue, providing a geographical perspective
-on participant origins. Trait values are displayed using intuitive slider indicators, 
-enabling rapid comparison of individual characteristics across players. 
-By combining relational, geographic, and trait-based information,
-`FiestaR` helps to transform participant data into engaging and visually informative 
-game cards which help to facilitate social interaction and networking among attendees.
+Each card represents one participant and shows:
+
+- **Match and anti-match:** the participants who are most and least similar, based on selected traits
+- **Route profile:** an elevation profile of the way from the participant's home to the event venue
+- **Trait sliders:** intuitive slider indicators that allow quick comparison between players
+
+Both the design and the content of the cards are easy to customize.
 
 
-## How to get started?
+## Getting started
 
-### Get the participant data
+### 1. Install FiestaR
 
-First thing to do, is to get the list of participants, their locations/ origins and trait values. 
-This can be done by letting rate the participants traits directly, themselves.
-Or by asking them to fill in a questionnaire, which answers are then used to derivate their trait values.
-Here your creativity is the limit regarding questions and traits, but make sure to 
-get the data in a structured way, e.g. in a `csv` or `xlsx` file.
-
-**Example data** you find attached to this package `example_data.xlsx`, download it 
-using the function `download_example_data()`. 
-Find the questionnaire used for generating this data [here](https://serigra.github.io/Webpage_Fiesta/RSVP/RSVP.html).
-The Excel file contains a set of hypothetical participants, their location of residence
-and their responses to 25 either-or questions. Each question required the participant to 
-choose between two possible answers. For every question, an additional column was added to 
-records the personality trait associated with the selected answer.  These trait columns 
-indicate which of the five predefined traits is derived from each response (this is somewhat random!).
-The final five columns of the dataset contain the aggregated trait scores for each participant. 
-Each score represents the total number of times a particular trait was assigned across the 
-participant’s 25 responses. Together, these five columns provide a summarized "personality profile"
-for each individual.
-For the card-generation process, only the participant’s Name, location of residence and the five aggregated 
-trait score columns are required. These values are used to create participant cards and to identify both:
-the match (the participant whose trait profile is most similar) and the anti-match 
-(the participant whose trait profile is most dissimilar). 
-The question responses and intermediate trait assignments are included for transparency and
-illustration of how the final trait scores are calculated but are not used directly in the 
-matching/ card generation process.
- 
-You can load the relevant columns of the example data directly into R using the function
-`load_example_data()`. This function returns a data frame containing the participant names, 
-location and their five aggregated trait scores, which can be used for card generation and matching.
-Replace this data with your own participant data to create a customized set of cards for your event.
-
-
-### Get FiestaR package
-
-To generate the cards based on the participant data, you need to install the `FiestaR` package.
-You can install the development version from [GitHub](https://github.com/serigra/FiestaR) with:
+Install the development version from [GitHub](https://github.com/serigra/FiestaR):
 
 ``` r
 # install.packages("pak")
 pak::pak("serigra/FiestaR")
+
+library(FiestaR)
 ```
 
-When you loaded your participants data containing the names, locations and trait values, 
-and you installed the `FiestaR` package, you are all set to generate the cards 🎉.
+### 2. Prepare the participant data
 
+To generate cards, you need a list of participants with their locations and trait values.
 
-## Generate the cards
+**What you need per participant:**
+
+| Column | Description |
+|---|---|
+| Name | The participant's name |
+| Location | Place of residence / origin |
+| Five trait scores | One score per predefined trait |
+
+**How to get trait values:** you can either
+
+- let participants rate their traits themselves, or
+- have them fill in a questionnaire and derive the trait values from their answers.
+
+**Example data:** the package includes `example_data.xlsx`. You can
+
+- load only the relevant columns with `load_example_data()`, or
+- download the complete underlying data set with `download_example_data()`.
+
+<details>
+<summary>More about the example data</summary>
+
+The example file contains hypothetical participants, their place of residence, and their answers to a [questionnaire with 25 either-or questions](https://serigra.github.io/Webpage_Fiesta/RSVP/RSVP.html).
+
+**How the trait scores are calculated**
+
+- For each question, the participant picks one of two answers.
+- Each answer is linked to one of five predefined personality traits (the assignment is somewhat random).
+- An extra column per question records which trait the chosen answer belongs to.
+- The final five columns count how often each trait was assigned across the 25 answers. Together they form the participant's "personality profile".
+
+**What is used for card generation**
+
+- Only the **Name**, the **location of residence**, and the **five aggregated trait scores** are required.
+- These are used to create the participant cards and to find each participant's
+  - **match** (the most similar trait profile), and
+  - **anti-match** (the most dissimilar trait profile).
+- The individual answers and intermediate trait columns are included only to show how the scores are derived. They are not used in card generation.
+
+</details>
+
+**Load the example data:**
+
+``` r
+data_example <- load_example_data()
+```
+
+### 3. Generate the cards
+
+Once the package is installed and your participant data is loaded, you are all set to generate the cards 🎉 .
+
+### Generate match and anti-match for each participant
+
+`get_match_antimatch()` compares participants on the selected trait columns using Euclidean distance. Each participant gets exactly one **match** (the pairing with the smallest total distance) and exactly one **anti-match** (the pairing with the largest total distance). Pairs are mutual, so if A is B's match, B is A's match too.
+
+``` r
+data_example |>
+  get_match_antimatch(trait_names = c("Hipster", "Nerd", "Optimist", "Adventurer", "Dreamer"))
+```
+
+If the number of participants is odd, one person cannot be paired. A warning is issued, and that person has `NA` in the match or anti-match columns.
 
 ### Get the elevation profile for each participant
 
 
-### Generate match and anti-match for each participant
+
 
 
 ### Generate the final cards

@@ -7,3 +7,5 @@
 test.R
 cache/
 cards/
+*.xlsx
+!inst/extdata/example_data.xlsx
